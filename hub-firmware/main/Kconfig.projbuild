@@ -1,0 +1,10 @@
+menu "M5StamP4X Hub"
+
+config HUB_NET_WIFI_HOSTED
+    bool "Probe ESP-Hosted C5/C6 and start a Wi-Fi AP"
+    default y
+    help
+        When enabled, the firmware probes the Stamp SDIO socket at boot.
+        A missing module only disables Wi-Fi; Ethernet keeps running.
+
+endmenu

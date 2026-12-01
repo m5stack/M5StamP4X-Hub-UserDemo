@@ -1,0 +1,31 @@
+menu "INA226"
+
+config I2C_MASTER_SDA
+    int "I2C master SDA GPIO"
+    default 5
+
+config I2C_MASTER_SCL
+    int "I2C master SCL GPIO"
+    default 6
+
+config I2C_MASTER_PORT_NUM
+    int "I2C master port"
+    default 1
+
+config I2C_MASTER_FREQUENCY
+    int "I2C master frequency"
+    default 100000
+
+config INA226_I2C_ADDRESS
+    hex "INA226 I2C address"
+    default 0x40
+
+config INA226_SHUNT_RESISTOR_MILLIOHMS
+    int "INA226 shunt resistor in milliohms"
+    default 100
+
+config INA226_MAX_CURRENT_AMPS
+    int "INA226 maximum current in amps"
+    default 1
+
+endmenu

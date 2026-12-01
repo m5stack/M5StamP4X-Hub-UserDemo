@@ -40,7 +40,8 @@ jobs:
       matrix:
         path:
           - check: './'    # path to include
-            exclude: ''    # path to exclude
+            # Vendored M5/third-party drivers, IAP firmware blobs and generated web assets keep their own style.
+            exclude: '(hub-firmware/components/(INA226|M5IOE1|M5PM1|io_expander_iap|pmic_expander_iap)/|web_assets_gen\.cpp|managed_components/|StamP4X-Hub-FactoryTest/)'
           #- check: 'src'
           #  exclude: '(Fonts)' # Exclude file paths containing "Fonts"
           #- check: 'examples'

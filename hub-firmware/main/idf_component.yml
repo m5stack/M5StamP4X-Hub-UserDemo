@@ -1,0 +1,8 @@
+dependencies:
+  idf: '>=6.1.0'
+  espressif/i2c_bus: ^1.5.2
+  espressif/mdns: "1.12.0"
+  espressif/esp_wifi_remote: 1.4.0
+  espressif/esp_hosted: 2.13.1
+  espressif/esp_iris: ^0.2.0
+  espressif/usb_host_msc: ~1.1.4

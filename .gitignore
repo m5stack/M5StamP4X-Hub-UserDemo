@@ -38,6 +38,15 @@
 build/
 cmake-build-*/
 managed_components/
+# sdkconfig
+sdkconfig.old
+# dependencies.lock
+
+# Web and desktop tool dependencies
+node_modules/
+hub-web/dist/
+hub-web/.cache/
+hub-sniffer/dist/
 
 # PlatformIO
 .pio/
@@ -46,8 +55,10 @@ managed_components/
 .vscode/
 .cache/
 
-# Python virtual environment
+# Python
 .venv/
+__pycache__/
+*.pyc
 
 # Debug / Release files
 Debug/
@@ -59,3 +70,8 @@ bin/
 obj/
 
 *.code-workspace
+
+# Generated at build time from hub-web/dist by hub-firmware/tools/pack_web.py
+hub-firmware/main/web/web_assets_gen.cpp
+.claude/
+*.log
