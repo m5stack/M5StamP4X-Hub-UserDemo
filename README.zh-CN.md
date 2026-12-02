@@ -133,7 +133,9 @@ npm run dev                   # Vite on http://127.0.0.1:5174, proxies /api and 
 
 ## 设备嗅探器
 
-`hub-sniffer/` 是无构建步骤的静态页面。它可通过 USB 串口（Web Serial）、探测主机名或 IP、扫描 /24 子网来查找 Hub。
+`hub-sniffer/` 是无构建步骤的静态页面。它会根据 USB、已记住的地址、WebRTC 和网关探测自动识别可能的本地 /24 网段，并依次扫描最多 3 个网段；也可在**手动输入地址**中填写主机名、IP 或 /24 网段进行探测。
+
+- **USB：** 每次点击**通过 USB 查找**都可以再连接一个 Hub，多个串口会同时保持打开。
 
 - **GitHub Pages：** `.github/workflows/sniffer-pages.yml` 会在每次推送到 `main` 且涉及 `hub-sniffer/` 时发布它。首次使用时在 **Settings → Pages → Source: GitHub Actions** 启用。页面地址为 `https://m5stack.github.io/M5StamP4X-Hub-UserDemo/`。
 - **桌面应用（Electron）：** 增加 mDNS 浏览（`_m5hub._tcp`）、UDP 发现和不受浏览器限制的子网扫描。

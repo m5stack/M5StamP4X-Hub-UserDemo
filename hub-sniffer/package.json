@@ -11,7 +11,7 @@
   "build": {
     "appId": "com.m5stack.stamp4xhub.sniffer",
     "productName": "StamP4X Hub Device Sniffer",
-    "files": ["main.cjs", "preload.cjs", "index.html", "sniffer.js", "style.css"],
+    "files": ["main.cjs", "preload.cjs", "index.html", "sniffer.js", "style.css", "m5logo.svg"],
     "linux": { "target": ["dir"] },
     "win": { "target": ["zip"], "signAndEditExecutable": false }
   },

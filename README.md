@@ -133,7 +133,9 @@ npm run dev                   # Vite on http://127.0.0.1:5174, proxies /api and 
 
 ## Device Sniffer
 
-`hub-sniffer/` is a static page with no build step. It finds Hubs by USB serial (Web Serial), by probing a hostname or IP, or by scanning a /24 subnet.
+`hub-sniffer/` is a static page with no build step. It detects likely local /24 subnets automatically from USB, remembered addresses, WebRTC and gateway probes, then scans up to three of them. Enter a hostname, IP or /24 under **Enter address** to probe manually.
+
+- **USB:** each click on **Find via USB** can attach another Hub; connected serial ports stay open at once.
 
 - **GitHub Pages:** `.github/workflows/sniffer-pages.yml` publishes it on every push to `main` that touches `hub-sniffer/`. Enable it once under **Settings → Pages → Source: GitHub Actions**. The page is then at `https://m5stack.github.io/M5StamP4X-Hub-UserDemo/`.
 - **Desktop app (Electron):** adds mDNS browsing (`_m5hub._tcp`), UDP discovery and subnet scanning without browser restrictions.

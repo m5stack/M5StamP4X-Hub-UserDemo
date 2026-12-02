@@ -28,7 +28,7 @@ jobs:
       - name: Collect static files
         run: |
           mkdir -p _site
-          cp hub-sniffer/index.html hub-sniffer/sniffer.js hub-sniffer/style.css _site/
+          cp hub-sniffer/index.html hub-sniffer/sniffer.js hub-sniffer/style.css hub-sniffer/m5logo.svg _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

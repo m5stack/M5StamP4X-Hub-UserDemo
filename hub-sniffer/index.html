@@ -2,80 +2,80 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>StamP4X Hub 设备嗅探工具</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#087ac1" />
+    <title>StamP4X Hub 查找工具</title>
+    <link rel="icon" href="m5logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">
-        <div class="mark">M5</div>
-        <div>
-          <strong data-i18n="title">StamP4X Hub 设备嗅探工具</strong>
-          <small data-i18n="subtitle">域名与局域网设备发现 · Device Sniffer</small>
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="m5logo.svg" alt="M5Stack" width="116" height="28" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <h1 data-i18n="product">StamP4X Hub 查找工具</h1>
         </div>
-      </div>
-      <div class="top-actions">
-        <span id="mode-badge" class="badge">Web</span>
-        <span id="count" class="count"></span>
-        <div class="lang-toggle" role="group">
-          <button type="button" id="lang-zh" class="active">中文</button>
-          <button type="button" id="lang-en">EN</button>
+        <div class="lang-toggle" role="group" data-i18n-aria="language" aria-label="Language">
+          <button type="button" id="lang-zh" data-i18n="langZh">中文</button>
+          <button type="button" id="lang-en" data-i18n="langEn">EN</button>
         </div>
       </div>
     </header>
 
-    <main class="grid">
-      <section class="card card-wide">
-        <div class="card-head">
-          <h2 data-i18n="discovered">已发现的设备</h2>
-          <div class="row">
-            <button type="button" id="serial-btn" class="primary" data-i18n="serialBtn">USB 串口嗅探</button>
-            <button type="button" id="scan-btn" data-i18n="scanBtn">扫描网段</button>
-          </div>
+    <main class="shell">
+      <section class="card" aria-labelledby="finder-title">
+        <h2 id="finder-title" data-i18n="cardTitle">查找设备</h2>
+        <p class="intro" data-i18n="intro">把 Hub 和电脑接到同一个网络，然后点击开始查找。</p>
+        <div class="actions">
+          <button type="button" class="primary" id="scan-btn" data-i18n="findDevices">开始查找</button>
+          <button type="button" class="secondary" id="serial-btn" data-i18n="findUsb">通过 USB 查找</button>
         </div>
-        <div id="https-note" class="notice" hidden></div>
-        <div id="list" class="device-list"></div>
-        <p id="empty" class="empty" data-i18n="empty">
-          尚未发现设备。插上 USB-C 后点击「USB 串口嗅探」可直接读取设备的 mDNS 域名与 IP；或在下方输入域名 / 网段进行探测。
-        </p>
-      </section>
 
-      <section class="card">
-        <h2 data-i18n="manualTitle">域名 / IP 直连与探测</h2>
-        <form id="manual" class="stack">
-          <label>
-            <span data-i18n="hostLabel">设备域名或 IP</span>
-            <input id="host-input" placeholder="stamp4x-hub-xxxx.local / 192.168.0.106 / 192.168.4.1" required />
-          </label>
-          <div class="row">
-            <button type="submit" class="primary" data-i18n="openBtn">打开设备页面</button>
-            <button type="button" id="probe-btn" data-i18n="probeBtn">探测信息</button>
-          </div>
-        </form>
-
-        <div class="divider"></div>
-
-        <form id="subnet-form" class="stack">
-          <label>
-            <span data-i18n="subnetLabel">自定义网段扫描前缀（如 192.168.0）</span>
-            <input id="subnet-input" placeholder="192.168.0" value="192.168.0" />
-          </label>
-          <div class="row">
-            <button type="submit" id="subnet-btn" data-i18n="subnetBtn">扫描该网段 (1–254)</button>
-            <button type="button" id="ap-btn" data-i18n="apBtn">直连 AP (192.168.4.1)</button>
-          </div>
-        </form>
-        <p id="status" class="status"></p>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 data-i18n="logTitle">嗅探日志</h2>
-          <button type="button" id="clear-log" class="small" data-i18n="clearBtn">清空</button>
+        <div class="status-row" id="status" role="status" aria-live="polite" hidden>
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <span id="status-text"></span>
+          <button type="button" class="text-link" id="status-link" hidden></button>
         </div>
-        <pre id="log" class="log"></pre>
+        <div class="progress" id="progress" role="progressbar" aria-label="Scanning" aria-valuemin="0" aria-valuemax="254" hidden>
+          <span id="progress-bar"></span>
+        </div>
+
+        <div class="device-list" id="list"></div>
+        <div class="empty" id="empty" hidden></div>
       </section>
+
+      <div class="more">
+        <details>
+          <summary data-i18n="manualTitle">手动输入地址</summary>
+          <form class="manual-form" id="manual">
+            <input
+              id="host-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              inputmode="url"
+              placeholder="192.168.1.50、stamp4x-hub-xxxx.local 或 192.168.1"
+              data-i18n-placeholder="manualPlaceholder"
+            />
+            <button type="submit" class="secondary" id="manual-go" data-i18n="go">连接</button>
+          </form>
+        </details>
+
+        <details>
+          <summary data-i18n="logTitle">日志</summary>
+          <div class="log-wrap">
+            <pre class="log" id="log"></pre>
+            <button type="button" class="text-link clear-log" id="clear-log" data-i18n="clear">清空</button>
+          </div>
+        </details>
+      </div>
+
+      <footer class="footer">
+        <span data-i18n="footerLead">已连上 Hub 的 Wi-Fi 热点？直接打开</span>
+        <a id="ap-link" href="http://192.168.4.1/" target="_blank" rel="noopener">192.168.4.1</a>
+      </footer>
     </main>
 
     <script src="sniffer.js"></script>

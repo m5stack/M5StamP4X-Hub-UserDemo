@@ -186,35 +186,14 @@ struct ParamDescriptor {
     uint8_t flags;
 };
 
-#define PARAM_U8(T, K, L, U, O, LO, HI, G, S, FL)           \
-    {                                                       \
-        T, K, L, U, O, LO, HI, ParamFormat::U8, G, S, 0, FL \
-    }
-#define PARAM_U16(T, K, L, U, O, LO, HI, G, S, FL)           \
-    {                                                        \
-        T, K, L, U, O, LO, HI, ParamFormat::U16, G, S, 0, FL \
-    }
-#define PARAM_PAIR8(T, K, L, U, O, LO, HI, G, S, F, FL)         \
-    {                                                           \
-        T, K, L, U, O, LO, HI, ParamFormat::PairU8, G, S, F, FL \
-    }
-#define PARAM_PAIR16(T, K, L, U, O, LO, HI, G, S, F, FL)         \
-    {                                                            \
-        T, K, L, U, O, LO, HI, ParamFormat::PairU16, G, S, F, FL \
-    }
-#define PARAM_PAIR32(T, K, L, U, O, LO, HI, G, S, F, FL)         \
-    {                                                            \
-        T, K, L, U, O, LO, HI, ParamFormat::PairI32, G, S, F, FL \
-    }
-#define SERVO_MODE(N)                                                                                                  \
-    {                                                                                                                  \
-        12, "mode" #N, "CH" #N " 模式", "", "输入|输出|ADC|舵机|RGB|PWM", 0, 5, ParamFormat::ServoMode, 0x12, 0x10, N, \
-            0                                                                                                          \
-    }
-#define SERVO_DUTY(N)                                                                                  \
-    {                                                                                                  \
-        12, "pwm" #N, "CH" #N " PWM 占空比", "%", "", 0, 100, ParamFormat::ServoDuty, 0x82, 0x80, N, 0 \
-    }
+#define PARAM_U8(T, K, L, U, O, LO, HI, G, S, FL)        {T, K, L, U, O, LO, HI, ParamFormat::U8, G, S, 0, FL}
+#define PARAM_U16(T, K, L, U, O, LO, HI, G, S, FL)       {T, K, L, U, O, LO, HI, ParamFormat::U16, G, S, 0, FL}
+#define PARAM_PAIR8(T, K, L, U, O, LO, HI, G, S, F, FL)  {T, K, L, U, O, LO, HI, ParamFormat::PairU8, G, S, F, FL}
+#define PARAM_PAIR16(T, K, L, U, O, LO, HI, G, S, F, FL) {T, K, L, U, O, LO, HI, ParamFormat::PairU16, G, S, F, FL}
+#define PARAM_PAIR32(T, K, L, U, O, LO, HI, G, S, F, FL) {T, K, L, U, O, LO, HI, ParamFormat::PairI32, G, S, F, FL}
+#define SERVO_MODE(N) \
+    {12, "mode" #N, "CH" #N " 模式", "", "输入|输出|ADC|舵机|RGB|PWM", 0, 5, ParamFormat::ServoMode, 0x12, 0x10, N, 0}
+#define SERVO_DUTY(N) {12, "pwm" #N, "CH" #N " PWM 占空比", "%", "", 0, 100, ParamFormat::ServoDuty, 0x82, 0x80, N, 0}
 
 // Descriptor order and ranges mirror M5Chain-To-EzData-UserDemo/include/chain_capabilities.h.
 static const ParamDescriptor kChainParams[] = {
